@@ -16,6 +16,10 @@ Optional:
     - tags
     - team_name
     - user_authorization_required
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -32,6 +36,11 @@ EOT
     tags                        = optional(map(string))
     team_name                   = optional(string)
     user_authorization_required = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

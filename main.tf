@@ -14,5 +14,14 @@ resource "aws_chatbot_teams_channel_configuration" "chatbot_teams_channel_config
   tags                        = each.value.tags
   team_name                   = each.value.team_name
   user_authorization_required = each.value.user_authorization_required
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
